@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christmas Café</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="/" aria-label="Christmas Café home">
+        <img src="/images/brand-lockup.jpg" alt="Christmas Café with Christmas tree logo">
+    </a>
+    <nav aria-label="Main navigation">
+        <a class="active" href="/">Home</a>
+        <a href="/cakes">Cakes</a>
+        <a href="/drinks">Drinks</a>
+        <a href="/decorations">Decorations</a>
+        <a href="/specials">Christmas Specials</a>
+        <a href="/contact">Contact</a>
+    </nav>
+    <div class="tagline" aria-label="Good Food, Warm Hearts, Merry Season">
+        <span class="tagline-text">Good Food</span><span class="tagline-separator">•</span>
+        <span class="tagline-text">Warm Hearts</span><span class="tagline-separator">•</span>
+        <span class="tagline-text">Merry Season</span>
+        <svg class="snowflake-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Snowflake">
+          <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 32V5 M32 14L24 7 M32 14L40 7 M32 22L27 17 M32 22L37 17"/>
+            <path d="M32 32V5 M32 14L24 7 M32 14L40 7 M32 22L27 17 M32 22L37 17" transform="rotate(60 32 32)"/>
+            <path d="M32 32V5 M32 14L24 7 M32 14L40 7 M32 22L27 17 M32 22L37 17" transform="rotate(120 32 32)"/>
+            <path d="M32 32V5 M32 14L24 7 M32 14L40 7 M32 22L27 17 M32 22L37 17" transform="rotate(180 32 32)"/>
+            <path d="M32 32V5 M32 14L24 7 M32 14L40 7 M32 22L27 17 M32 22L37 17" transform="rotate(240 32 32)"/>
+            <path d="M32 32V5 M32 14L24 7 M32 14L40 7 M32 22L27 17 M32 22L37 17" transform="rotate(300 32 32)"/>
+          </g>
+        </svg>
+    </div>
+</header>
+
+<main>
+<section class="hero" role="img"
+         aria-label="Christmas Café welcome banner with a festive hot chocolate, Christmas tree and lantern">
+</section>
+
+<section class="categories">
+    <div class="section-heading">
+        <h2><span class="holly" aria-hidden="true">
+            <svg viewBox="0 0 32 28" focusable="false">
+                <path d="M15 15C5 15 2 9 4 3c5 0 10 2 12 8C18 5 23 3 29 4c0 7-4 12-12 12" />
+                <path d="M15 15C8 17 7 22 9 26c5-1 8-4 8-9" />
+                <circle cx="20" cy="17" r="2.7" />
+                <circle cx="24" cy="20" r="2.7" />
+                <circle cx="18" cy="22" r="2.7" />
+            </svg>
+        </span> Shop by Category <span class="holly" aria-hidden="true">
+            <svg viewBox="0 0 32 28" focusable="false">
+                <path d="M15 15C5 15 2 9 4 3c5 0 10 2 12 8C18 5 23 3 29 4c0 7-4 12-12 12" />
+                <path d="M15 15C8 17 7 22 9 26c5-1 8-4 8-9" />
+                <circle cx="20" cy="17" r="2.7" />
+                <circle cx="24" cy="20" r="2.7" />
+                <circle cx="18" cy="22" r="2.7" />
+            </svg>
+        </span></h2>
+        <p>Discover our festive collection of cakes, drinks and decorations.</p>
+    </div>
+    <div class="category-grid">
+        <a class="category-card" href="/cakes">
+            <img src="/images/cake-category.jpg" alt="Festive Christmas cake">
+            <h3>Cakes <span>→</span></h3>
+        </a>
+        <a class="category-card" href="/drinks">
+            <img src="/images/drink-category.jpg" alt="Christmas hot chocolate">
+            <h3>Drinks <span>→</span></h3>
+        </a>
+        <a class="category-card" href="/decorations">
+            <img src="/images/decor-category.jpg" alt="Christmas decorations">
+            <h3>Decorations <span>→</span></h3>
+        </a>
+        <a class="category-card" href="/specials">
+            <img src="/images/special-category.jpg" alt="Gingerbread Christmas treats">
+            <h3>Christmas Specials <span>→</span></h3>
+        </a>
+    </div>
+</section>
+
+<section class="featured" id="cakes">
+    <div class="section-heading">
+        <h2><span class="holly" aria-hidden="true">
+            <svg viewBox="0 0 32 28" focusable="false">
+                <path d="M15 15C5 15 2 9 4 3c5 0 10 2 12 8C18 5 23 3 29 4c0 7-4 12-12 12" />
+                <path d="M15 15C8 17 7 22 9 26c5-1 8-4 8-9" />
+                <circle cx="20" cy="17" r="2.7" />
+                <circle cx="24" cy="20" r="2.7" />
+                <circle cx="18" cy="22" r="2.7" />
+            </svg>
+        </span> Featured Items <span class="holly" aria-hidden="true">
+            <svg viewBox="0 0 32 28" focusable="false">
+                <path d="M15 15C5 15 2 9 4 3c5 0 10 2 12 8C18 5 23 3 29 4c0 7-4 12-12 12" />
+                <path d="M15 15C8 17 7 22 9 26c5-1 8-4 8-9" />
+                <circle cx="20" cy="17" r="2.7" />
+                <circle cx="24" cy="20" r="2.7" />
+                <circle cx="18" cy="22" r="2.7" />
+            </svg>
+        </span></h2>
+        <p>A little taste of Christmas magic.</p>
+    </div>
+    <div class="product-grid">
+        <article class="product-card">
+            <img src="/images/fruit-cake.jpg" alt="Christmas Fruit Cake">
+            <div class="product-body"><h3>Christmas Fruit Cake</h3><p>Traditional fruit cake with<br>nuts and dried fruits.</p><strong>₹ 599</strong></div>
+        </article>
+        <article class="product-card">
+            <img src="/images/red-velvet.jpg" alt="Red Velvet Cake">
+            <div class="product-body"><h3>Red Velvet Cake</h3><p>Rich, moist and perfectly<br>festive.</p><strong>₹ 549</strong></div>
+        </article>
+        <article class="product-card" id="drinks">
+            <img src="/images/hot-chocolate.jpg" alt="Hot Chocolate">
+            <div class="product-body"><h3>Hot Chocolate</h3><p>Warm, creamy and<br>full of holiday cheer.</p><strong>₹ 199</strong></div>
+        </article>
+        <article class="product-card" id="specials">
+            <img src="/images/gingerbread.jpg" alt="Gingerbread Cookies">
+            <div class="product-body"><h3>Gingerbread Cookies</h3><p>Classic spiced cookies<br>for the season.</p><strong>₹ 149</strong></div>
+        </article>
+        <article class="product-card" id="decorations">
+            <img src="/images/tree-decoration.jpg" alt="Christmas Tree Decoration">
+            <div class="product-body"><h3>Christmas Tree Decoration</h3><p>Bring home the festive spirit.</p><strong>₹ 499</strong></div>
+        </article>
+    </div>
+</section>
+</main>
+
+<footer id="contact">
+    <div>© 2026 Christmas Café. All rights reserved.</div>
+    <div class="social" aria-label="Social media">f <span>𝕏</span></div>
+</footer>
+</body>
+</html>

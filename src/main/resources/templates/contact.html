@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Christmas Café</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="/" aria-label="Christmas Café home"><img th:src="@{/images/brand-lockup.jpg}" alt="Christmas Café"></a>
+    <nav aria-label="Main navigation">
+        <a href="/">Home</a><a href="/cakes">Cakes</a><a href="/drinks">Drinks</a>
+        <a href="/decorations">Decorations</a><a href="/specials">Christmas Specials</a>
+        <a class="active" href="/contact">Contact</a>
+    </nav>
+    <div class="tagline" aria-label="Good Food, Warm Hearts, Merry Season">
+        <span class="tagline-text">Good Food</span><span class="tagline-separator">•</span>
+        <span class="tagline-text">Warm Hearts</span><span class="tagline-separator">•</span>
+        <span class="tagline-text">Merry Season</span>
+        <svg class="snowflake-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Snowflake">
+          <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 32V5 M32 14L24 7 M32 14L40 7 M32 22L27 17 M32 22L37 17"/>
+            <path d="M32 32V5 M32 14L24 7 M32 14L40 7 M32 22L27 17 M32 22L37 17" transform="rotate(60 32 32)"/>
+            <path d="M32 32V5 M32 14L24 7 M32 14L40 7 M32 22L27 17 M32 22L37 17" transform="rotate(120 32 32)"/>
+            <path d="M32 32V5 M32 14L24 7 M32 14L40 7 M32 22L27 17 M32 22L37 17" transform="rotate(180 32 32)"/>
+            <path d="M32 32V5 M32 14L24 7 M32 14L40 7 M32 22L27 17 M32 22L37 17" transform="rotate(240 32 32)"/>
+            <path d="M32 32V5 M32 14L24 7 M32 14L40 7 M32 22L27 17 M32 22L37 17" transform="rotate(300 32 32)"/>
+          </g>
+        </svg>
+    </div>
+</header>
+<main class="collection-page contact-page">
+    <section class="collection-intro">
+        <p class="collection-eyebrow">WE'D LOVE TO HEAR FROM YOU</p>
+        <h1>Contact Christmas Café</h1>
+        <p>Questions about our festive treats or decorations? We'd be happy to help.</p>
+    </section>
+    <section class="contact-layout">
+        <div class="contact-panel">
+            <h2>Get in touch</h2>
+            <p><strong>Phone</strong><br><a href="tel:+919876543210">+91 12345 67890</a></p>
+            <p><strong>Email</strong><br><a href="mailto:hello@christmascafe.example">hello@christmascafe.example</a></p>
+            <p class="contact-note">Replace the sample phone number and email address with your café's actual contact details.</p>
+        </div>
+        <form class="contact-form" action="#" method="get">
+            <h2>Send us a message</h2>
+            <label for="visitor-name">Your name</label>
+            <input id="visitor-name" name="name" type="text" placeholder="Enter your name" required>
+            <label for="visitor-email">Email address</label>
+            <input id="visitor-email" name="email" type="email" placeholder="Enter your email address" required>
+            <label for="visitor-phone">Phone number</label>
+            <input id="visitor-phone" name="phone" type="tel" placeholder="Enter your phone number">
+            <label for="visitor-message">Message</label>
+            <textarea id="visitor-message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+            <button type="submit">Send Message</button>
+            <p class="contact-note">This is a front-end form layout. Connect it to a Spring Boot POST handler or email service to receive messages.</p>
+        </form>
+    </section>
+</main>
+<footer><div>© 2026 Christmas Café. All rights reserved.</div></footer>
+</body>
+</html>
