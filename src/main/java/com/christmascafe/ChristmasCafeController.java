@@ -50,13 +50,12 @@ public class ChristmasCafeController {
         model.addAttribute("pageTitle", "Christmas Decorations");
         model.addAttribute("pageDescription", "Bring home the sparkle and warmth of Christmas.");
         model.addAttribute("items", List.of(
-            item("Christmas Star", "A sparkling star to complete the top of your Christmas tree.", "₹ 249", "/images/christmas-star-card.jpg"),
-            item("Serial Bulbs", "Festive string lights to brighten your home and tree.", "₹ 399", "/images/serial-bulbs.jpg"),
-            item("Christmas Greeting Cards", "Share warm wishes with a beautifully festive card.", "₹ 49", "/images/greeting-cards.jpg"),
-            item("Christmas Tree Decoration", "A festive tabletop tree for your home.", "₹ 499", "/images/tree-decoration.jpg"),
+            item("Christmas Star", "A sparkling star to complete the top of your Christmas tree.", "₹ 249", "/images/ChristmasTreeTopper.jpg"),
+            item("Serial Bulbs", "Festive string lights to brighten your home and tree.", "₹ 399", "/images/serial-light.jpg"),
+            item("Christmas Greeting Cards", "Share warm wishes with a beautifully festive card.", "₹ 49", "/images/greeting-card.jpg"),
             item("Christmas Ornaments", "Colourful baubles and ornaments for your tree.", "₹ 299", "/images/category-decor-card.jpg"),
-            item("Festive Door Wreath", "A welcoming seasonal wreath for your front door.", "₹ 349", "/images/hero-scene.jpg"),
-            item("Mini Tabletop Tree", "A little Christmas sparkle for desks and tables.", "₹ 299", "/images/tree-decoration.jpg")
+            item("Festive Door Wreath", "A welcoming seasonal wreath for your front door.", "₹ 349", "/images/christmas-wreath.jpg"),
+            item("Mini Tabletop Tree", "A little Christmas sparkle for desks and tables.", "₹ 299", "/images/tabletop-tree.jpg")
         ));
         return "collection";
     }
