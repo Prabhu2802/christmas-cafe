@@ -2,6 +2,7 @@ pipeline {
     agent {
         docker {
             image 'prabhu2829/maven-docker-agent:v1'
+            label 'wsl-linux'
             args '--user root -v /var/run/docker.sock:/var/run/docker.sock' // mount Docker socket to access the host's Docker daemon
         }
     }
