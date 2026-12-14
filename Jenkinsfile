@@ -27,7 +27,6 @@ pipeline {
         stage('Docker Build & Push') {
             steps {
                 script {
-                    {
                         docker.withRegistry('https://index.docker.io/v1/', 'dockerhub-credentials') {
                             def dockerImage = docker.build("${IMAGE_NAME}:${IMAGE_TAG}")
                             dockerImage.push()
@@ -37,7 +36,7 @@ pipeline {
             }
         }
 
-
+    }
     post {
         always {
             echo "${APP_NAME}"
