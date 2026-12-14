@@ -27,24 +27,10 @@ pipeline {
         stage('Docker Build & Push') {
             steps {
                 script {
-
-                    withCredentials([
-                        usernamePassword(
-                            credentialsId: "${DOCKER_CREDENTIALS}",
-                            usernameVariable: 'DOCKER_USER',
-                            passwordVariable: 'DOCKER_PASS'
-                        )
-                    ]) {
-                        sh '''
-                            echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin
-                        '''
-
-                        sh """
-                            docker build -t ${DOCKER_IMAGE}:${IMAGE_TAG} .
-                            docker push ${DOCKER_IMAGE}:${IMAGE_TAG}
-                        """
-
-                        sh 'docker logout'
+                    {
+                        docker.withRegistry('https://index.docker.io/v1/', 'dockerhub-credentials') {
+                            def dockerImage = docker.build("${IMAGE_NAME}:${IMAGE_TAG}")
+                            dockerImage.push()
                     }
 
                 }
