@@ -9,7 +9,7 @@ pipeline {
 
     environment {
         APP_NAME = 'CHRISTMAS CAFE APP'
-        DOCKER_IMAGE = 'prabhu2829/christmas-cafe'
+        IMAGE_NAME = 'prabhu2829/christmas-cafe'
         DOCKER_CREDENTIALS = 'dockerhub-credentials'
         IMAGE_TAG = "${BUILD_NUMBER}"
     }
