@@ -52,7 +52,7 @@ public class ChristmasCafeController {
         model.addAttribute("items", List.of(
             item("Christmas Star", "A sparkling star to complete the top of your Christmas tree.", "₹ 249", "/images/ChristmasTreeTopper.jpg"),
             item("Serial Bulbs", "Festive string lights to brighten your home and tree.", "₹ 399", "/images/serial-light.jpg"),
-            item("Christmas Greeting Cards", "Share warm wishes with a beautifully festive card.", "₹ 49", "/images/greeting-card.jpg"),
+            item("Christmas Greeting Cards", "Share warm wishes with a beautifully festive card.", "₹ 50", "/images/greeting-card.jpg"),
             item("Christmas Ornaments", "Colourful baubles and ornaments for your tree.", "₹ 299", "/images/category-decor-card.jpg"),
             item("Festive Door Wreath", "A welcoming seasonal wreath for your front door.", "₹ 349", "/images/christmas-wreath.jpg"),
             item("Mini Tabletop Tree", "A little Christmas sparkle for desks and tables.", "₹ 299", "/images/tabletop-tree.jpg")
