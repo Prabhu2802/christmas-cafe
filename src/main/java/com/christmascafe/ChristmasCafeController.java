@@ -68,8 +68,8 @@ public class ChristmasCafeController {
         model.addAttribute("items", List.of(
             item("Gingerbread Cookies", "Classic spiced cookies decorated for the season.", "₹ 149", "/images/gingerbread.jpg"),
             item("Christmas Fruit Cake", "Traditional fruit cake with nuts and dried fruits.", "₹ 599", "/images/fruit-cake.jpg"),
-            item("Holiday Cookie Box", "A festive assortment of freshly baked gingerbread cookies.", "₹ 299", "/images/category-specials-card.jpg"),
-            item("Chocolate Yule Log", "A rich chocolate dessert for the Christmas table.", "₹ 449", "/images/chocolate-cake-card.jpg"),
+            item("Holiday Cookie Box", "A festive assortment of freshly baked gingerbread cookies.", "₹ 299", "/images/ginger-bread-box.jpg"),
+            item("Chocolate Yule Log", "A rich chocolate dessert for the Christmas table.", "₹ 449", "/images/chocolate-yule-log.jpg"),
             item("Hot Chocolate Treat", "Our cosy hot chocolate, perfect for chilly evenings.", "₹ 199", "/images/hot-chocolate.jpg"),
             item("Festive Gift Hamper", "A seasonal selection of café treats, packed for gifting.", "₹ 799", "/images/gift-hamper-card.jpg")
         ));
