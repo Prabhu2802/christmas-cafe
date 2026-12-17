@@ -41,9 +41,10 @@ pipeline {
                     withCredentials([string(credentialsId: 'github-helm-token', variable: 'GITHUB_TOKEN')]) {
                         sh '''
                             git clone https://github.com/Prabhu2802/christmas-cafe-helm.git
+                            cd christmas-cafe-helm
                             git config user.email "Prabhu2802.xyz@gmail.com"
                             git config user.name "Prabhu"
-                            sed -i "s/^  tag:.*/  tag: \\"${IMAGE_TAG}\\"/" values.yaml
+                            sed -i "s/tag:.*/tag: \"${IMAGE_TAG}\"/" values.yaml
                             git add values.yaml
                             git commit -m "Update Christmas Cafe image tag to ${IMAGE_TAG}"
                             git push origin HEAD:main
