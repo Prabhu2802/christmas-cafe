@@ -48,7 +48,7 @@ pipeline {
                             sed -i "s/tag:.*/tag: \"${IMAGE_TAG}\"/" values.yaml
                             git add values.yaml
                             git commit -m "Update Christmas Cafe image tag to ${IMAGE_TAG}"
-                            git push origin HEAD:main
+                            git push https://${GITHUB_TOKEN}@github.com/Prabhu2802/christmas-cafe-helm.git HEAD:main
                         '''
                     }
             }   
