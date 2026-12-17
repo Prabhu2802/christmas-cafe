@@ -40,7 +40,7 @@ pipeline {
             steps {
                     withCredentials([string(credentialsId: 'github-helm-token', variable: 'GITHUB_TOKEN')]) {
                         sh '''
-                            sudo rm -rf christmas-cafe-helm
+                            rm -rf christmas-cafe-helm
                             git clone https://github.com/Prabhu2802/christmas-cafe-helm.git
                             cd christmas-cafe-helm
                             git config user.email "Prabhu2802.xyz@gmail.com"
