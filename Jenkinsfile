@@ -38,11 +38,9 @@ pipeline {
 
         stage('Update values.yaml File') {
             steps {
-                dir('helm-repo') {
-                  deleteDir()
                     withCredentials([string(credentialsId: 'github-helm-token', variable: 'GITHUB_TOKEN')]) {
                         sh '''
-                            git clone https://github.com/Prabhu2802/christmas-cafe-helm.git .
+                            git clone https://github.com/Prabhu2802/christmas-cafe-helm.git
                             git config user.email "Prabhu2802.xyz@gmail.com"
                             git config user.name "Prabhu"
                             sed -i "s/^  tag:.*/  tag: \\"${IMAGE_TAG}\\"/" values.yaml
@@ -51,7 +49,6 @@ pipeline {
                             git push origin HEAD:main
                         '''
                     }
-                }
             }   
         }
 
