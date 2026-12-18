@@ -24,7 +24,7 @@ public class ChristmasCafeController {
             item("Plum Cake", "A rich Christmas classic packed with fruits and festive spices.", "₹ 599", "/images/plum-cake-card.jpg"),
             item("Chocolate Cake", "Moist chocolate sponge layered with smooth chocolate cream.", "₹ 549", "/images/chocolate-cake-card.jpg"),
             item("Christmas Fruit Cake", "Traditional fruit cake with nuts and dried fruits.", "₹ 599", "/images/fruit-cake.jpg"),
-            item("Red Velvet Cake", "Soft red velvet layers with a smooth cream-cheese finish.", "₹ 549", "/images/red-velvet.jpg"),
+            item("Red Velvet Cake", "Soft red velvet layers with a smooth cream-cheese finish.", "₹ 550", "/images/red-velvet.jpg"),
             item("Black Forest Cake", "Layers of soft, moist chocolate sponge filled with rich whipped cream and juicy cherries, finished with delicate chocolate shavings. A timeless treat that makes every celebration sweeter!.", "₹ 599", "/images/black-forest.jpg")
         ));
         return "collection";
