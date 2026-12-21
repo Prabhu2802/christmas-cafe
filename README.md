@@ -160,9 +160,22 @@ Jenkins automates the application build, Docker image publishing and Helm config
 | Update values.yaml File | Updates the image tag in the separate Helm repository |
 | Post Actions | Executes post-build actions and reports the result |
 
-### Jenkins Pipeline Screenshot
 
-![Jenkins Pipeline](docs/images/jenkins-pipeline.png)
+### Custom Jenkins Agent Image
+
+To keep the Jenkins controller lightweight and isolate build dependencies, a custom Docker agent image (prabhu2829/maven-docker-agent:v1) was built on top of Maven 3.9.9 (Eclipse Temurin JDK 17) with the standalone Docker CLI pre-installed.
+
+• Isolated Ephemeral Builds: Jenkins spins up a fresh container from this image for every pipeline execution and destroys it once the build completes.
+
+• Docker-out-of-Docker (DooD): The host Docker socket (/var/run/docker.sock) is mounted directly into the agent container, allowing Jenkins to build and push container images using the host's Docker daemon without the overhead of Docker-in-Docker (DinD).
+
+### Jenkins Pipeline
+
+In the below screenshot, I have updated the price of Red Velvet Cake to Rs.550 and ran the Jenkins Pipeline.
+
+<img width="1890" height="907" alt="Screenshot 2026-12-18 182336" src="https://github.com/user-attachments/assets/8a6433ae-5077-49f9-82c3-f70c81d369ad" />
+
+<img width="1919" height="648" alt="Screenshot 2026-12-18 183225" src="https://github.com/user-attachments/assets/4e99b63e-fc05-4be3-9383-305bd8166940" />
 
 *Successful Jenkins pipeline execution – Build #47.*
 
@@ -170,26 +183,23 @@ Jenkins automates the application build, Docker image publishing and Helm config
 
 After publishing the Docker image, Jenkins updates the Helm repository's `values.yaml`.
 
-Example:
-
-```yaml
-image:
-  repository: prabhu2829/christmas-cafe
-  pullPolicy: Always
-  tag: 47
-```
-
 The image tag is updated using the Jenkins build number.
 
 This ensures that the Helm configuration references the image version produced by the corresponding Jenkins build.
 
 ### Helm Repository Update Screenshot
 
-![Helm Values Update](docs/images/helm-image-tag.png)
+<img width="1919" height="996" alt="Screenshot 2026-12-18 183344" src="https://github.com/user-attachments/assets/c83337ad-2442-4ded-8ff9-ca8667e924ed" />
+
 
 *Jenkins successfully updated the image tag to 47 in the separate Helm repository.*
 
 ---
+
+### Docker Hub Published Image
+
+<img width="1898" height="812" alt="Screenshot 2026-12-18 183539" src="https://github.com/user-attachments/assets/1b61d4f7-cbd3-456a-83bf-af21d06313eb" />
+
 
 ## ⛵ Helm Configuration
 
