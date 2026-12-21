@@ -1,68 +1,403 @@
-# Christmas Café Catalogue
+# 🎄 Christmas Café – End-to-End GitOps CI/CD Pipeline
 
-A static-style Christmas café catalogue built with Spring Boot, Thymeleaf, HTML and CSS.
+A Christmas-themed café catalogue application built using **Java, Spring Boot, Thymeleaf, HTML and CSS**, with an automated CI/CD and GitOps deployment workflow using **Jenkins, Docker, Kubernetes, Helm and Argo CD**.
 
-## Features
-- Home page with Christmas café hero section
-- Cakes, drinks, decorations and Christmas specials categories
-- Featured product catalogue with sample prices
-- Contact/footer information
-- Local image assets under `src/main/resources/static/images`
-- No database, shopping cart, online ordering, payment or customer accounts
+This project demonstrates how application code can be automatically built, containerized, published and deployed to Kubernetes using a GitOps approach.
 
-## Requirements
-- JDK 17
-- Maven 3.6.3 or newer
-- Docker (optional, for container build)
+---
 
-## Run locally
-```bash
-mvn spring-boot:run
+## 📌 Project Overview
+
+Christmas Café is a static-style catalogue website featuring Christmas cakes, drinks, decorations and festive specials.
+
+The main objective of this project is to implement an end-to-end DevOps workflow:
+
+- Automate application builds using Jenkins and Maven.
+- Build and publish Docker images to Docker Hub.
+- Automatically update the Docker image tag in a separate Helm Git repository.
+- Use Argo CD to detect Git changes and synchronize the application to Kubernetes.
+- Maintain the desired Kubernetes state through GitOps.
+
+**Important:** The application does not use a database, shopping cart, online ordering or payment functionality.
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Java 21 | Application development |
+| Spring Boot | Backend application framework |
+| Thymeleaf | Server-side HTML rendering |
+| HTML / CSS | User interface |
+| Maven | Application build |
+| Jenkins(Multibranch Pipeline) | CI/CD pipeline automation |
+| Jenkins Agent | Custom Docker Build Agent - Linux (Ubuntu WSL2) |
+| Docker(Multi-Stage Builds) | Application containerization |
+| Docker Hub | Container image registry |
+| Kubernetes (Kind) | Container orchestration |
+| Helm | Kubernetes application packaging |
+| Argo CD | GitOps continuous delivery |
+| GitHub | Source code and configuration management |
+
+## 🏗️ Architecture
+
+```text
+
+GitHub App Repository (christmas-cafe)
+       │
+       ▼ (Pipeline Trigger)
+Jenkins Pipeline (Custom Maven + Docker CLI Agent)
+       │
+       ├──► 1. Checkout & Maven Build (Java 21)
+       ├──► 2. Multi-Stage Docker Build & Push to Docker Hub
+       ├──► 3. Update Image Tag in Helm Repo (values.yaml)
+       └──► 4. Post-Build Image & Workspace Cleanup
+       │
+       ▼ (Git Commit to christmas-cafe-helm)
+Argo CD (Continuous Sync)
+       │
+       ▼
+Kubernetes Cluster (Zero-Downtime Rollout)
+
 ```
-Open http://localhost:8085
 
-## Build a JAR
-```bash
-mvn clean package
-java -jar target/christmas-cafe-1.0.0.jar
-```
+**GitOps principle:** Jenkins is responsible for building and publishing the image and updating the Helm repository. Argo CD is responsible for deployment and synchronization with Kubernetes.
 
-## Build and run with Docker
-The Dockerfile uses a multi-stage build. Maven packages the application inside the builder stage.
+---
+
+## 📂 GitHub Repositories
+
+### 1. Application Repository
+
+[Christmas Café Application](https://github.com/Prabhu2802/christmas-cafe)
+
+Contains:
+- Spring Boot application source code.
+- Thymeleaf templates and static resources.
+- Dockerfile.
+- Jenkinsfile.
+- Maven configuration.
+- Project documentation.
+
+### 2. Helm Repository
+
+[Christmas Café Helm Chart](https://github.com/Prabhu2802/christmas-cafe-helm)
+
+Contains:
+- `Chart.yaml`
+- `values.yaml`
+- `templates/`
+- Kubernetes deployment and service templates.
+
+The Helm chart is maintained separately from the application source code.
+
+---
+
+## ☕ Application Details
+
+The application is developed using Spring Boot and Thymeleaf.
+
+### Features
+
+- Christmas Café home page.
+- Cakes catalogue.
+- Drinks catalogue.
+- Christmas decorations catalogue.
+- Christmas specials.
+- Contact page.
+- Responsive Christmas-themed user interface.
+- Local static image assets.
+
+### Application Screenshots
+
+Add your application screenshots under `docs/images/`.
+
+![Christmas Café Home Page](docs/images/application-home.png)
+
+*Christmas Café home page.*
+
+![Christmas Café Catalogue](docs/images/application-catalogue.png)
+
+*Christmas Café catalogue.*
+
+---
+
+## 🐳 Docker Implementation
+
+The application is containerized using a multi-stage Docker build.
+
+The Maven build is performed inside the Docker builder stage rather than as a separate Maven build step in Jenkins.
+
+### Docker Image
+
+Docker Hub repository:
+
+[prabhu2829/christmas-cafe](https://hub.docker.com/r/prabhu2829/christmas-cafe)
+
+### Build Docker Image Locally
+
 ```bash
 docker build -t christmas-cafe:1.0 .
+```
+
+### Run the Container
+
+```bash
 docker run --rm -p 8085:8085 christmas-cafe:1.0
 ```
 
-## CAPA / GitOps practice flow
-Developer -> Git -> Jenkins -> Docker image build and push -> GitOps Helm values update -> Argo CD -> Kubernetes.
+Access the application:
 
-Jenkins builds and pushes the container image, then commits the new image tag to the GitOps repository. Argo CD watches the GitOps repository and deploys the Helm chart. Jenkins should not run `kubectl apply` or `helm install` in this GitOps flow.
+```text
+http://localhost:8085
+```
 
+---
 
-### Image sizing correction
-The hero now uses a wide banner cropped from the approved reference image to preserve the cup and decorations at their intended scale. Catalogue images use `object-fit: contain` to avoid tight, unexpected crops.
+## ⚙️ Jenkins CI/CD Pipeline
 
+Jenkins automates the application build, Docker image publishing and Helm configuration update.
 
-### Hero duplicate-text correction
-The supplied hero banner image already contains the welcome heading and descriptive copy. The duplicate HTML overlay has been removed so the hero text is displayed only once. The desktop banner is enlarged slightly (104%) to bring the image composition closer to the approved preview.
+### Pipeline Stages
 
+| Stage | Description |
+|---|---|
+| Checkout SCM | Checks out application source code from GitHub |
+| Init | Initializes pipeline variables and build information |
+| Docker Build & Push | Builds the Docker image and pushes it to Docker Hub |
+| Update values.yaml File | Updates the image tag in the separate Helm repository |
+| Post Actions | Executes post-build actions and reports the result |
 
-### Preview alignment update
-Desktop category and featured image cards now use the same photographic `cover` crop style as the approved preview. Responsive grid safeguards keep the four-column category and five-column featured layout on desktop, then reflow to two/three columns on tablet and two columns on small mobile screens without horizontal clipping.
+### Jenkins Pipeline Screenshot
 
+![Jenkins Pipeline](docs/images/jenkins-pipeline.png)
 
-### Multi-page navigation
-The top navigation and home-page category cards now open dedicated routes: `/cakes`, `/drinks`, `/decorations`, `/specials`, and `/contact`. Category routes render their own collection page using Thymeleaf and the existing local image assets. Run with `mvn spring-boot:run` and visit each route directly or click the navigation.
+*Successful Jenkins pipeline execution – Build #47.*
 
+### Automated Image Tag Update
 
-### Expanded menu and contact page
-- Cakes: Plum Cake, Chocolate Cake, Christmas Fruit Cake and Red Velvet Cake.
-- Drinks: Hot Chocolate, Peppermint Mocha, Spiced Apple Cider and Cinnamon Latte.
-- Decorations: Christmas Star, Serial Bulbs, Greeting Cards, tree decorations, ornaments, wreath and tabletop tree.
-- Specials: Gingerbread Cookies, Fruit Cake, Holiday Cookie Box, Chocolate Yule Log, Hot Chocolate Treat and Festive Gift Hamper.
-- Contact: phone/email display, name/email/phone fields and a message textarea. Replace the clearly marked sample phone/email values with the café's real contact details. The form is currently front-end only; a backend handler is needed to receive messages.
+After publishing the Docker image, Jenkins updates the Helm repository's `values.yaml`.
 
+Example:
 
-### Item-specific images and demo contact details
-Updated the collection data so each item points to a relevant, distinct image asset instead of recycling unrelated category photos. Added a dedicated Christmas greeting-card visual and separate festive crops for cake, mocha, star and gift-hamper items. The contact page now displays the clearly labelled demo phone number **+91 98765 43210** and demo email **hello@christmascafe.example**. Replace these before publishing.
+```yaml
+image:
+  repository: prabhu2829/christmas-cafe
+  pullPolicy: Always
+  tag: 47
+```
+
+The image tag is updated using the Jenkins build number.
+
+This ensures that the Helm configuration references the image version produced by the corresponding Jenkins build.
+
+### Helm Repository Update Screenshot
+
+![Helm Values Update](docs/images/helm-image-tag.png)
+
+*Jenkins successfully updated the image tag to 47 in the separate Helm repository.*
+
+---
+
+## ⛵ Helm Configuration
+
+Helm is used to package and manage the Kubernetes application configuration.
+
+The Helm chart is maintained in a separate GitHub repository:
+
+[Christmas Café Helm Repository](https://github.com/Prabhu2802/christmas-cafe-helm)
+
+### Important Configuration
+
+The `values.yaml` file contains the Docker image repository, pull policy and image tag.
+
+```yaml
+image:
+  repository: prabhu2829/christmas-cafe
+  pullPolicy: Always
+  tag: "47"
+```
+
+Jenkins automatically updates the image tag whenever a new image is successfully published.
+
+The Helm chart contains Kubernetes resource templates, including the application Deployment and Service.
+
+---
+
+## 🔄 Argo CD – GitOps Continuous Delivery
+
+Argo CD is used to implement GitOps-based deployment.
+
+It monitors the Helm GitHub repository and synchronizes the Kubernetes cluster with the desired configuration stored in Git.
+
+### Argo CD Application Configuration
+
+| Configuration | Value |
+|---|---|
+| Application Name | christmas-cafe |
+| Source Repository | `https://github.com/Prabhu2802/christmas-cafe-helm.git` |
+| Target Revision | `main` |
+| Chart Path | `.` |
+| Destination Cluster | `https://kubernetes.default.svc` |
+| Destination Namespace | `christmas-cafe` |
+| Sync Policy | Automatic |
+
+### Automated Synchronization
+
+The Argo CD application is configured for automated synchronization.
+
+- **Auto-Sync:** Automatically applies Git changes to Kubernetes.
+- **Prune:** Removes resources that are no longer defined in Git.
+- **Self-Heal:** Reconciles manual changes in Kubernetes with the desired Git configuration.
+
+### Argo CD Screenshots
+
+Add your actual Argo CD screenshots here.
+
+![Argo CD Application](docs/images/argocd-application.png)
+
+*Argo CD application overview.*
+
+![Argo CD Sync Status](docs/images/argocd-sync-status.png)
+
+*Argo CD synchronization and application health.*
+
+---
+
+## ☸️ Kubernetes Deployment
+
+The application is deployed to a local Kubernetes cluster using Kind.
+
+Kubernetes manages the application containers using the resources defined in the Helm chart.
+
+### Verify Kubernetes Deployment
+
+Check running pods:
+
+```bash
+kubectl get pods -n christmas-cafe
+```
+
+Check services:
+
+```bash
+kubectl get svc -n christmas-cafe
+```
+
+Check deployments:
+
+```bash
+kubectl get deployments -n christmas-cafe
+```
+
+### Kubernetes Screenshots
+
+Add your actual command output or terminal screenshots here.
+
+![Kubernetes Pods](docs/images/kubernetes-pods.png)
+
+*Christmas Café pods running in Kubernetes.*
+
+---
+
+## 🚀 How to Reproduce the Project
+
+### Prerequisites
+
+Install and configure:
+
+- JDK 17
+- Maven
+- Git
+- Docker Desktop
+- Jenkins
+- Kind
+- kubectl
+- Helm
+- Argo CD
+
+### Step 1 – Clone the Application Repository
+
+```bash
+git clone https://github.com/Prabhu2802/christmas-cafe.git
+cd christmas-cafe
+```
+
+### Step 2 – Run the Application Locally
+
+```bash
+mvn spring-boot:run
+```
+
+Open:
+
+```text
+http://localhost:8085
+```
+
+### Step 3 – Build the Docker Image
+
+```bash
+docker build -t prabhu2829/christmas-cafe:1 .
+```
+
+### Step 4 – Configure Jenkins
+
+- Configure the application GitHub repository in Jenkins.
+- Configure the GitHub webhook to trigger the pipeline.
+- Configure Docker Hub credentials in Jenkins.
+- Configure the GitHub token credential for the Helm repository.
+- Execute the Jenkins pipeline.
+
+### Step 5 – Configure Argo CD
+
+- Install Argo CD in the Kind cluster.
+- Connect the Helm GitHub repository.
+- Create an Argo CD application.
+- Configure the chart path as `.`.
+- Set the destination namespace to `christmas-cafe`.
+- Enable automatic sync, prune and self-heal.
+
+### Step 6 – Verify Deployment
+
+Check the Argo CD application status and Kubernetes resources.
+
+```bash
+kubectl get pods -n christmas-cafe
+kubectl get svc -n christmas-cafe
+```
+
+---
+
+## 🔐 Security Considerations
+
+- Store Docker Hub credentials in Jenkins Credentials.
+- Store GitHub Personal Access Tokens as Jenkins Secret Text credentials.
+- Do not commit credentials, tokens or passwords to GitHub.
+- Grant GitHub tokens only the repository permissions required for the pipeline.
+
+---
+
+## 🎯 Project Outcomes
+
+Through this project, the following DevOps practices were implemented:
+
+- Automated CI/CD pipeline using Jenkins.
+- Multi-stage Docker image build.
+- Automated Docker image publishing.
+- Automated image tag updates in a separate Git repository.
+- Helm-based Kubernetes configuration management.
+- GitOps deployment using Argo CD.
+- Kubernetes deployment using Kind.
+- Automated synchronization, pruning and self-healing.
+
+**Final Outcome:** Implemented an end-to-end CI/CD and GitOps workflow in which a source code change can trigger an automated build, image publication, Helm configuration update and Kubernetes deployment.
+
+---
+
+## 👨‍💻 Author
+
+**Solomon Prabhu**
+
+GitHub: [Prabhu2802](https://github.com/Prabhu2802)
+
+**Project:** Christmas Café – CI/CD and GitOps Implementation
