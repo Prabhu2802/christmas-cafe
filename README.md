@@ -252,15 +252,9 @@ The Argo CD application is configured for automated synchronization.
 - **Prune:** Removes resources that are no longer defined in Git.
 - **Self-Heal:** Reconciles manual changes in Kubernetes with the desired Git configuration.
 
-### Argo CD Screenshots
+### Argo CD Screenshot
 
-Add your actual Argo CD screenshots here.
-
-![Argo CD Application](docs/images/argocd-application.png)
-
-*Argo CD application overview.*
-
-![Argo CD Sync Status](docs/images/argocd-sync-status.png)
+<img width="1909" height="996" alt="Screenshot 2026-12-18 183810" src="https://github.com/user-attachments/assets/9390b5b1-cfe1-4225-840c-ac1418d4be06" />
 
 *Argo CD synchronization and application health.*
 
