@@ -222,7 +222,7 @@ image:
 
 Jenkins automatically updates the image tag whenever a new image is successfully published.
 
-The Helm chart contains Kubernetes resource templates, including the application Deployment and Service.
+The Helm chart contains Kubernetes resource templates.
 
 ---
 
