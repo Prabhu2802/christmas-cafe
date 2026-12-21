@@ -30,7 +30,7 @@ The main objective of this project is to implement an end-to-end DevOps workflow
 | HTML / CSS | User interface |
 | Maven | Application build |
 | Jenkins(Multibranch Pipeline) | CI/CD pipeline automation |
-| Jenkins Agent | Custom Docker Build Agent - Linux (Ubuntu WSL2) |
+| Jenkins Agent | Custom Docker Build Agent - Linux (Ubuntu WSL2) [Custom Jenkins Agent Image: prabhu2829/maven-docker-agent:v1 (Docker Hub)]|
 | Docker(Multi-Stage Builds) | Application containerization |
 | Docker Hub | Container image registry |
 | Kubernetes (Kind) | Container orchestration |
@@ -107,17 +107,10 @@ The application is developed using Spring Boot and Thymeleaf.
 - Responsive Christmas-themed user interface.
 - Local static image assets.
 
-### Application Screenshots
+<img width="1919" height="968" alt="Screenshot 2026-12-18 190911" src="https://github.com/user-attachments/assets/ec8b8555-f0a4-4246-a469-3338837d9cf5" />
 
-Add your application screenshots under `docs/images/`.
-
-![Christmas Café Home Page](docs/images/application-home.png)
 
 *Christmas Café home page.*
-
-![Christmas Café Catalogue](docs/images/application-catalogue.png)
-
-*Christmas Café catalogue.*
 
 ---
 
