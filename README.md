@@ -262,7 +262,7 @@ The Argo CD application is configured for automated synchronization.
 
 ## ☸️ Kubernetes Deployment
 
-The application is deployed to a local Kubernetes cluster using Kind.
+The application is deployed to a local Kubernetes cluster(Kind).
 
 Kubernetes manages the application containers using the resources defined in the Helm chart.
 
@@ -274,27 +274,26 @@ Check running pods:
 kubectl get pods -n christmas-cafe
 ```
 
-Check services:
-
-```bash
-kubectl get svc -n christmas-cafe
-```
-
 Check deployments:
 
 ```bash
 kubectl get deployments -n christmas-cafe
 ```
 
-### Kubernetes Screenshots
+### Kubernetes Screenshot
 
-Add your actual command output or terminal screenshots here.
+<img width="478" height="64" alt="Screenshot 2026-12-18 184033" src="https://github.com/user-attachments/assets/2eb39a42-2170-490c-9beb-62e77a520e1a" />
 
-![Kubernetes Pods](docs/images/kubernetes-pods.png)
-
-*Christmas Café pods running in Kubernetes.*
+*Christmas Café pod running in Kubernetes.*
 
 ---
+
+### Live Application Running on Kubernetes
+
+<img width="1919" height="989" alt="Screenshot 2026-12-18 190944" src="https://github.com/user-attachments/assets/4965b43e-81da-4724-a8c3-aabaa7ab3e4b" />
+
+In the above screenshot, You can see the price of Red Velvet Cake is updated to Rs.550/-
+
 
 ## 🚀 How to Reproduce the Project
 
@@ -302,7 +301,7 @@ Add your actual command output or terminal screenshots here.
 
 Install and configure:
 
-- JDK 17
+- JDK 21
 - Maven
 - Git
 - Docker Desktop
@@ -340,7 +339,6 @@ docker build -t prabhu2829/christmas-cafe:1 .
 ### Step 4 – Configure Jenkins
 
 - Configure the application GitHub repository in Jenkins.
-- Configure the GitHub webhook to trigger the pipeline.
 - Configure Docker Hub credentials in Jenkins.
 - Configure the GitHub token credential for the Helm repository.
 - Execute the Jenkins pipeline.
@@ -360,7 +358,7 @@ Check the Argo CD application status and Kubernetes resources.
 
 ```bash
 kubectl get pods -n christmas-cafe
-kubectl get svc -n christmas-cafe
+kubectl get deployment -n christmas-cafe
 ```
 
 ---
@@ -387,7 +385,7 @@ Through this project, the following DevOps practices were implemented:
 - Kubernetes deployment using Kind.
 - Automated synchronization, pruning and self-healing.
 
-**Final Outcome:** Implemented an end-to-end CI/CD and GitOps workflow in which a source code change can trigger an automated build, image publication, Helm configuration update and Kubernetes deployment.
+**Final Outcome:** Implemented an end-to-end CI/CD and GitOps workflow in which triggering the Jenkins pipeline automatically builds the application, publishes a versioned Docker image, updates the Helm configuration repository, and rolls out the updated deployment to Kubernetes via Argo CD.
 
 ---
 
